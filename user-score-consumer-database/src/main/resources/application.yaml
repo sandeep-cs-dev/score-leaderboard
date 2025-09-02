@@ -1,0 +1,18 @@
+# Spring
+spring:
+# Application
+  application:
+    name: game-score-kafka-consumer
+# Kafka
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+       group-id: group-game-score
+       auto-offset-reset: earliest
+    listener:
+       ack-mode: MANUAL_IMMEDIATE
+kafka-consumer-conf:
+  games-score-topic: "topic-game-score"
+# Server
+server:
+  port: 8082

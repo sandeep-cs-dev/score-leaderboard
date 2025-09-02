@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: leaderboard-game-score-service
+leaderboard:
+  kafka:
+    gameScoreTopic: topic-game-score
+    bootstrapServers: localhost:9092
+
+server:
+  port: 8081
