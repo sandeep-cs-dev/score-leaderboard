@@ -1,7 +1,10 @@
 package com.sandeepcsdev.userscorecache.services;
 
+import com.sandeepcsdev.rediscore.services.RedisCacheService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
+@Service
 public class UserLeaderboardService {
     private  RedisCacheService redisCacheService;
     private  String LEADER_BOARD = "leaderboard_1";

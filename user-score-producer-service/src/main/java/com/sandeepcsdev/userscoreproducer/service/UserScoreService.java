@@ -1,23 +1,23 @@
-package sandeepcsdev.gamescoreproducer.service;
+package com.sandeepcsdev.userscoreproducer.service;
+import com.sandeepcsdev.kafka.config.GenericKafkaProducer;
+import com.sandeepcsdev.userscoreproducer.dto.GameScoreDto;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import sandeepcsdev.gamescoreproducer.configuration.ConfigProperties;
-import sandeepcsdev.gamescoreproducer.dto.GameScoreDto;
 
 import java.time.LocalDateTime;
 import java.util.Random;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class GameScoreService {
-    private final ConfigProperties configProperties;
-    private final GameScoreKafkaProducer gameScoreKafkaProducer;
+public class UserScoreService {
+
+    private final GenericKafkaProducer userScoreProducer;
     public void publishGameScore() {
-        String gameScoreTopic = configProperties.getGameScoreTopic(); //"game_score" topic
+        String gameScoreTopic = "game_score";
         GameScoreDto gameScoreDto = buildGameScore();
         //publish to kafka "game_score" topic
-        gameScoreKafkaProducer.send(gameScoreTopic,gameScoreDto);
+        userScoreProducer.sendMessage(gameScoreTopic,gameScoreDto);
 
     }
     private GameScoreDto buildGameScore() {

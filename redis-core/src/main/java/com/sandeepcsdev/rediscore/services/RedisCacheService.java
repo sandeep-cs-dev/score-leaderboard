@@ -1,11 +1,12 @@
-package com.sandeepcsdev.userscorecache.services;
+package com.sandeepcsdev.rediscore.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.ZSetOperations;
-
+import org.springframework.stereotype.Component;
 import java.util.Set;
 
+@Component
 public class RedisCacheService {
     private final ZSetOperations<String, String> zSetOps;
     @Autowired

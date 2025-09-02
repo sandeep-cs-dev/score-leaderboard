@@ -1,4 +1,4 @@
-package sandeepcsdev.gamescoreproducer;
+package com.sandeepcsdev.userscoreproducer;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
