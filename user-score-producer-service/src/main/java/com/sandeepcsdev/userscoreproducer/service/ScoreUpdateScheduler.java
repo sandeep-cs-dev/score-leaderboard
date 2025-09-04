@@ -1,9 +1,9 @@
 package com.sandeepcsdev.userscoreproducer.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 public class ScoreUpdateScheduler {
 
     private UserScoreService gameScoreService;
@@ -13,9 +13,10 @@ public class ScoreUpdateScheduler {
     }
     @Scheduled(fixedRate = 1000)
     public void randomGameScores() {
-        int batchSize = 2000;
+        System.out.println(" next cycle");
+        int batchSize = 1;
         for (int i = 0; i < batchSize; i++) {
-            gameScoreService.publishGameScore();
+            gameScoreService.publishUserScore();
         }
     }
 }

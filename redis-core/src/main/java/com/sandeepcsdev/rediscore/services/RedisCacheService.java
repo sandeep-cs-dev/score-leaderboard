@@ -20,6 +20,10 @@ public class RedisCacheService {
 
     // Increase score
     public void zIncBy (String key, String dataKey,double value ) {
+
+        System.out.println("inside zIncBy");
+
+        System.out.println("key: "+key+" datakey: "+dataKey);
         zSetOps.incrementScore(key,dataKey, value);
     }
 

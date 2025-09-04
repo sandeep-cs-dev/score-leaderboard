@@ -1,28 +1,29 @@
 package com.sandeepcsdev.userscoreproducer.service;
 import com.sandeepcsdev.kafka.config.GenericKafkaProducer;
-import com.sandeepcsdev.userscoreproducer.dto.GameScoreDto;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import com.sandeepcsdev.userscoreproducer.dto.UserScoreDto;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.Random;
-@Slf4j
 @Service
-@RequiredArgsConstructor
 public class UserScoreService {
-
     private final GenericKafkaProducer userScoreProducer;
-    public void publishGameScore() {
-        String gameScoreTopic = "game_score";
-        GameScoreDto gameScoreDto = buildGameScore();
+    @Autowired
+    public UserScoreService (GenericKafkaProducer genericKafkaProducer) {
+        this.userScoreProducer = genericKafkaProducer;
+    }
+    public void publishUserScore() {
+        String userScoreTopic = "user_score";
+        UserScoreDto userScoreDto = buildUserScore();
         //publish to kafka "game_score" topic
-        userScoreProducer.sendMessage(gameScoreTopic,gameScoreDto);
+        System.out.println("publishing score to kafka");
+        userScoreProducer.sendMessage(userScoreTopic,userScoreDto);
 
     }
-    private GameScoreDto buildGameScore() {
+    private UserScoreDto buildUserScore() {
         Random random = new Random();
-        return new GameScoreDto(random.nextInt(100) + 1,
+        return new UserScoreDto(random.nextInt(100) + 1,
                 random.nextLong(1000_000) + 1,
                 LocalDateTime.now());
     }
