@@ -2,7 +2,7 @@ rootProject.name = 'leaderboard'
 include ('user-score-producer-service')
 include('user-score-consumer-database')
 include('leaderboard-service')
-include ('user-score-consumer-cache')
+include ('user-score-cache')
 include 'redis-core'
 include 'kafka-core'
 

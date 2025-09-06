@@ -29,11 +29,13 @@ services:
       - "6379:6379"
 
 
-#  postgres:
-#    image: postgres:14-alpine
-#    ports:
-#      - '5432:5432'
-#    environment:
-#      - POSTGRES_PASSWORD=password
-#      - POSTGRES_USER=postgres
-#      - POSTGRES_DB=game_score_db
+  postgres:
+    image: postgres:14-alpine
+    ports:
+      - '5432:5432'
+    environment:
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=game_score_db
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql

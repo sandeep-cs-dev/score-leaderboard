@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.Random;
+import java.util.UUID;
+
 @Service
 public class UserScoreService {
     private final GenericKafkaProducer userScoreProducer;
@@ -25,6 +27,8 @@ public class UserScoreService {
         Random random = new Random();
         return new UserScoreDto(random.nextInt(100) + 1,
                 random.nextLong(1000_000) + 1,
-                LocalDateTime.now());
+                LocalDateTime.now(),
+                UUID.randomUUID().toString()
+        );
     }
 }
