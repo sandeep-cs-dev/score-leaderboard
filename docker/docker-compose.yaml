@@ -24,7 +24,6 @@ services:
       - zookeeper
   redis:
     image: redis:latest # Or a specific version like redis:7.2.4-alpine
-    container_name: my-redis-instance
     ports:
       - "6379:6379"
 

@@ -24,7 +24,6 @@ public class UserGameScoreConsumer {
     @KafkaListener(topics = "user_score", groupId = "user_score_cache_group",containerFactory = "kafkaListenerContainerFactoryManualAck")
     public void consume (ConsumerRecord<String,Object> userScoreRecord, Acknowledgment acknowledgment) throws JsonProcessingException {
            Object value = userScoreRecord.value();
-        System.out.println("heellllllllll");
             if (value instanceof Map<?, ?> raw) {
                 System.out.println(raw);
                 UserGameScoreDto userGameScore = UserGameScoreMapper.toObj(raw);

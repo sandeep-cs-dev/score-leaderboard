@@ -8,7 +8,6 @@ import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.stereotype.Component;
 import com.sandeepcsdev.userscoredbupdate.dto.UserGameScoreDto;
 import com.sandeepcsdev.userscoredbupdate.dto.UserGameScoreMapper;
-
 import java.util.Map;
 
 @Slf4j

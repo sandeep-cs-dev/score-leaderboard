@@ -11,10 +11,9 @@ public class ScoreUpdateScheduler {
     public ScoreUpdateScheduler( UserScoreService gameScoreService){
         this.gameScoreService= gameScoreService;
     }
-    @Scheduled(fixedRate = 5000)
+    @Scheduled(fixedDelay = 5000)
     public void randomGameScores() {
-        System.out.println(" next cycle");
-        int batchSize = 1;
+        int batchSize = 5;
         for (int i = 0; i < batchSize; i++) {
             gameScoreService.publishUserScore();
         }
